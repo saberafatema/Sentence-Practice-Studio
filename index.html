@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentence Practice Studio | EN • GU • HI</title>
+  
+  <!-- Multi-Script Google Fonts: Inter (Latin), Noto Sans Devanagari (Hindi), Noto Sans Gujarati (Gujarati) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <div class="app-container">
+    
+    <!-- ========================================== -->
+    <!-- VIEW 1: SETUP & MODE CONFIGURATION         -->
+    <!-- ========================================== -->
+    <section id="setup-view" class="view active" aria-label="Setup and Mode Selection">
+      <div class="glass-card setup-card">
+        
+        <!-- Header Block -->
+        <header class="header">
+          <div class="logo-badge">
+            <span class="logo-icon">✨</span>
+            <span class="logo-tag">Multi-Lingual Studio</span>
+          </div>
+          <h1 class="app-title">Sentence Practice Studio</h1>
+          <p class="app-subtitle">Master English sentences with Gujarati &amp; Hindi translations</p>
+          
+          <!-- Overall Progress Summary Bar -->
+          <div class="overall-progress-bar" aria-label="Dataset progress overview">
+            <div class="progress-chip read-chip">
+              <span class="chip-icon">📖</span>
+              <span class="chip-text">
+                <strong id="setup-read-count">0</strong> / <span id="setup-total-count">0</span> Practiced
+              </span>
+            </div>
+            <div class="progress-chip bookmark-chip">
+              <span class="chip-icon">⭐</span>
+              <span class="chip-text">
+                <strong id="setup-bookmark-count">0</strong> Saved
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Word-Length Difficulty Filter -->
+        <div class="filter-section">
+          <label class="section-label" id="difficulty-label">Select Difficulty / Sentence Length:</label>
+          <div class="difficulty-pills" role="radiogroup" aria-labelledby="difficulty-label">
+            <button type="button" class="pill-btn active" data-tier="all" role="radio" aria-checked="true">
+              All <span class="pill-count" id="count-all">0</span>
+            </button>
+            <button type="button" class="pill-btn" data-tier="beginner" role="radio" aria-checked="false">
+              Beginner (1–4w) <span class="pill-count" id="count-beginner">0</span>
+            </button>
+            <button type="button" class="pill-btn" data-tier="intermediate" role="radio" aria-checked="false">
+              Intermediate (5–8w) <span class="pill-count" id="count-intermediate">0</span>
+            </button>
+            <button type="button" class="pill-btn" data-tier="advanced" role="radio" aria-checked="false">
+              Advanced (9+w) <span class="pill-count" id="count-advanced">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Universal Auto-Advance Timer Panel -->
+        <div class="universal-timer-panel">
+          <div class="timer-toggle-row">
+            <div class="timer-title-group">
+              <span class="timer-icon">⏱️</span>
+              <div>
+                <span class="timer-main-label">Auto-Advance Timer</span>
+                <span class="timer-sub-label">Automatically advances to next sentence</span>
+              </div>
+            </div>
+            <label class="switch" for="universal-timer-toggle" aria-label="Toggle Auto-Advance Timer">
+              <input type="checkbox" id="universal-timer-toggle" />
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <!-- Collapsible Duration Wrapper -->
+          <div id="timer-duration-wrapper" class="timer-duration-wrapper hidden">
+            <div class="duration-controls">
+              <label for="timer-seconds-input" class="duration-label">Time per sentence (seconds):</label>
+              <div class="input-group duration-input-group">
+                <input 
+                  type="number" 
+                  id="timer-seconds-input" 
+                  min="1" 
+                  max="120" 
+                  value="5" 
+                  placeholder="e.g., 5" 
+                  aria-describedby="timer-error"
+                />
+                <span class="suffix">sec</span>
+              </div>
+            </div>
+
+            <!-- Quick Preset Chips -->
+            <div class="preset-chips" aria-label="Timer presets">
+              <span class="presets-label">Presets:</span>
+              <button type="button" class="preset-chip" data-sec="3">3s</button>
+              <button type="button" class="preset-chip active" data-sec="5">5s</button>
+              <button type="button" class="preset-chip" data-sec="8">8s</button>
+              <button type="button" class="preset-chip" data-sec="12">12s</button>
+            </div>
+            <p id="timer-error" class="error-msg hidden">Please enter a valid duration (1–120 seconds).</p>
+          </div>
+        </div>
+
+        <!-- Navigation Mode Buttons -->
+        <div class="mode-buttons">
+          
+          <!-- Sequence Mode Trigger and Config -->
+          <div class="sequence-accordion-container">
+            <button type="button" id="btn-seq-trigger" class="btn mode-btn sequence-mode-btn">
+              <span class="mode-btn-content">
+                <span class="btn-icon">➡️</span>
+                <span class="btn-text-group">
+                  <span class="btn-title">Sequence Mode</span>
+                  <span class="btn-desc">Progress sequentially sentence by sentence</span>
+                </span>
+              </span>
+              <span class="accordion-arrow">▼</span>
+            </button>
+
+            <!-- Expandable Sequence Configuration Panel -->
+            <div id="sequence-config" class="config-panel hidden">
+              <!-- Resume Banner -->
+              <div id="resume-seq-banner" class="resume-banner hidden">
+                <div class="resume-info">
+                  <span class="resume-icon">📌</span>
+                  <span>Last visited: Sentence #<strong id="resume-seq-num">1</strong></span>
+                </div>
+                <button type="button" id="btn-resume-seq" class="btn accent-btn resume-action-btn">
+                  Resume #<span id="resume-btn-num">1</span>
+                </button>
+              </div>
+
+              <!-- Custom Index Input -->
+              <div class="custom-seq-input-group">
+                <label for="seq-start-input">Or start at index (1 – <span id="max-seq-label">0</span>):</label>
+                <div class="input-group">
+                  <input type="number" id="seq-start-input" min="1" value="1" placeholder="e.g., 1" />
+                  <button type="button" id="btn-start-seq" class="btn action-btn">Start Sequence</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Random Mode Button -->
+          <button type="button" id="btn-start-rand" class="btn mode-btn random-mode-btn">
+            <span class="mode-btn-content">
+              <span class="btn-icon">🔀</span>
+              <span class="btn-text-group">
+                <span class="btn-title">Random Mode</span>
+                <span class="btn-desc">Shuffle and practice sentences in random order</span>
+              </span>
+            </span>
+            <span class="mode-arrow">→</span>
+          </button>
+
+          <!-- Bookmarked Mode Button -->
+          <button type="button" id="btn-start-bookmarks" class="btn mode-btn bookmark-mode-btn">
+            <span class="mode-btn-content">
+              <span class="btn-icon">⭐</span>
+              <span class="btn-text-group">
+                <span class="btn-title">Bookmarked Mode (<span id="btn-bookmark-count">0</span>)</span>
+                <span class="btn-desc">Practice your starred favorites &amp; tricky phrases</span>
+              </span>
+            </span>
+            <span class="mode-arrow">→</span>
+          </button>
+
+          <!-- Search & Browse Setup Button -->
+          <button type="button" id="btn-open-search-setup" class="btn mode-btn search-mode-btn">
+            <span class="mode-btn-content">
+              <span class="btn-icon">🔍</span>
+              <span class="btn-text-group">
+                <span class="btn-title">Search Sentences (EN / GU / HI)</span>
+                <span class="btn-desc">Instant multi-lingual search across all 25k+ sentences</span>
+              </span>
+            </span>
+            <span class="mode-arrow">→</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: SENTENCE DISPLAY & STUDIO          -->
+    <!-- ========================================== -->
+    <section id="display-view" class="view hidden" aria-label="Sentence Practice Studio">
+      
+      <!-- Top Utility Bar -->
+      <nav class="top-controls" aria-label="Practice navigation and utility controls">
+        <button type="button" id="btn-back" class="btn text-btn" title="Back to Menu (Esc)">
+          <span class="nav-back-icon">←</span> Menu
+        </button>
+        <div class="top-utility-right">
+          <button type="button" id="btn-open-search" class="btn icon-pill-btn" title="Search Sentences (F)">
+            🔍 <span class="btn-label-text">Search</span>
+          </button>
+          <button type="button" id="btn-open-shortcuts" class="btn icon-pill-btn" title="Keyboard Shortcuts (?)">
+            ⌨️ <span class="btn-label-text">Keys</span>
+          </button>
+          <button type="button" id="btn-reset" class="btn text-btn danger-text" title="Reset Read Progress">
+            ↺ <span class="btn-label-text">Reset</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Main Display Glass Card -->
+      <div class="glass-card display-card">
+        
+        <!-- Linear Timer Progress Bar (docked at the very top of display-card) -->
+        <div id="progress-container" class="progress-container hidden" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <!-- Status & Metadata Header -->
+        <div class="badges-wrapper">
+          <div class="badges-left">
+            <span id="current-info-badge" class="current-info-badge">Sequence #1</span>
+            <span id="difficulty-badge" class="tier-badge beginner">Beginner</span>
+          </div>
+
+          <div class="badges-right">
+            <!-- Live countdown timer pill -->
+            <span id="timer-countdown-badge" class="timer-badge hidden" title="Time remaining before auto-advance">
+              ⏱️ <span id="timer-remaining-text">5.0s</span>
+            </span>
+
+            <!-- Read Counter Badge -->
+            <div class="stats-container" title="Current practiced progress in this filter">
+              <span class="stats-icon">📖</span>
+              <span><span id="read-count">0</span> / <span id="total-count">0</span> Read</span>
+            </div>
+
+            <!-- Bookmark Star Button -->
+            <button 
+              type="button" 
+              id="btn-bookmark-toggle" 
+              class="btn bookmark-btn" 
+              aria-label="Bookmark Sentence" 
+              title="Bookmark (B)"
+            >☆</button>
+          </div>
+        </div>
+
+        <!-- Multi-Language Translation Toggle Bar -->
+        <div class="translation-toggle-bar">
+          <span class="toggle-bar-label">Translations:</span>
+          <div class="lang-toggle-group" role="group" aria-label="Toggle language cards">
+            <button type="button" id="toggle-gu" class="lang-toggle-pill" aria-pressed="false">
+              <span class="status-dot"></span> ગુજરાતી (GU)
+            </button>
+            <button type="button" id="toggle-hi" class="lang-toggle-pill" aria-pressed="false">
+              <span class="status-dot"></span> हिंदी (HI)
+            </button>
+            <button type="button" id="toggle-both" class="lang-toggle-pill combined-pill" aria-pressed="false">
+              <span class="status-dot"></span> 🌐 Both
+            </button>
+          </div>
+        </div>
+
+        <!-- Sentence & Translations Display Area -->
+        <div id="sentence-stage" class="sentence-stage">
+          
+          <!-- English Primary Container -->
+          <div class="english-container">
+            <p 
+              id="sentence-text" 
+              class="sentence-text" 
+              tabindex="0" 
+              title="Click or press Space to peek translations"
+              aria-label="English sentence to practice"
+            >
+              Loading sentence...
+            </p>
+            <div id="peek-indicator" class="peek-indicator">
+              👁️ Tap English sentence to peek translations
+            </div>
+          </div>
+
+          <!-- Translations Stack -->
+          <div id="translations-stack" class="translations-stack">
+            
+            <!-- Gujarati Card -->
+            <div id="gujarati-card" class="translation-card gu-card collapsed" aria-label="Gujarati translation">
+              <div class="card-header-bar">
+                <span class="lang-tag gu-tag">GU</span>
+                <span class="card-lang-name">ગુજરાતી</span>
+              </div>
+              <p id="gujarati-text" class="translation-text gu-text"></p>
+            </div>
+
+            <!-- Hindi Card -->
+            <div id="hindi-card" class="translation-card hi-card collapsed" aria-label="Hindi translation">
+              <div class="card-header-bar">
+                <span class="lang-tag hi-tag">HI</span>
+                <span class="card-lang-name">हिंदी</span>
+              </div>
+              <p id="hindi-text" class="translation-text hi-text"></p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- English Speech & Pronunciation Studio Bar -->
+        <div class="speech-studio-bar">
+          <div class="speech-group tts-group">
+            <button type="button" id="btn-tts-speak" class="btn speech-btn tts-btn" title="Listen to English Pronunciation (S)">
+              <span class="tts-icon">🔊</span> Listen
+            </button>
+            <button type="button" id="btn-tts-speed" class="btn speed-chip" title="Toggle Playback Speed (0.75x, 1.0x, 1.25x)">
+              1.0x
+            </button>
+          </div>
+
+          <div class="speech-group stt-group">
+            <button type="button" id="btn-stt-mic" class="btn speech-btn stt-btn" title="Speak in English to Check Pronunciation (M)">
+              <span class="stt-icon">🎤</span> Speak &amp; Check
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Speech-to-Text Pronunciation Feedback Panel -->
+        <div id="stt-feedback-panel" class="stt-feedback-panel hidden" aria-live="polite">
+          <div class="stt-header-row">
+            <div class="stt-status-group">
+              <span class="mic-wave-indicator" aria-hidden="true"></span>
+              <span id="stt-status-label" class="stt-status-label">Listening...</span>
+            </div>
+            <div class="stt-actions-group">
+              <span id="stt-score-badge" class="stt-score-badge hidden">100% Match</span>
+              <button type="button" id="btn-close-stt" class="btn-tiny-close" title="Close Pronunciation Feedback">✕</button>
+            </div>
+          </div>
+          <!-- Word-by-word comparison container -->
+          <div id="stt-diff-output" class="stt-diff-output"></div>
+        </div>
+
+        <!-- Primary Navigation Controls -->
+        <div class="controls">
+          <button type="button" id="btn-prev" class="btn nav-btn prev-btn">
+            ⏮️ Previous
+          </button>
+          <button type="button" id="btn-pause-resume" class="btn nav-btn pause-resume-btn hidden">
+            ⏸️ Pause
+          </button>
+          <button type="button" id="btn-next" class="btn nav-btn primary-nav-btn next-btn">
+            Next ⏭️
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /.app-container -->
+
+
+  <!-- ========================================== -->
+  <!-- MODALS & OVERLAYS                          -->
+  <!-- ========================================== -->
+
+  <!-- Multi-Lingual Search Modal -->
+  <div id="search-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-card glass-card search-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-title-icon">🔍</span>
+          <h2 id="search-modal-title" class="modal-title">Search Sentences</h2>
+        </div>
+        <button type="button" id="btn-close-search" class="btn-modal-close" title="Close Search (Esc)">✕</button>
+      </div>
+
+      <div class="search-input-wrapper">
+        <input 
+          type="text" 
+          id="search-query-input" 
+          placeholder="Search in English, ગુજરાતી, or हिंदी..." 
+          autocomplete="off" 
+          aria-label="Search query"
+        />
+        <span id="search-result-count" class="search-result-badge">0 results</span>
+      </div>
+
+      <div id="search-results-list" class="search-results-list" role="feed" aria-busy="false">
+        <!-- Dynamically rendered search item cards -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+    <div class="modal-card glass-card shortcuts-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-title-icon">⌨️</span>
+          <h2 id="shortcuts-modal-title" class="modal-title">Keyboard Shortcuts</h2>
+        </div>
+        <button type="button" id="btn-close-shortcuts" class="btn-modal-close" title="Close Shortcuts (Esc)">✕</button>
+      </div>
+
+      <div class="shortcuts-content">
+        <table class="shortcuts-table" aria-label="Keyboard shortcuts reference">
+          <thead>
+            <tr>
+              <th scope="col">Key</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><kbd class="key-badge">→</kbd></td>
+              <td>Next Sentence</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">←</kbd></td>
+              <td>Previous Sentence</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">Space</kbd></td>
+              <td>Pause / Resume Timer or Peek Translations</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">T</kbd></td>
+              <td>Toggle Both Translations (GU + HI)</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">G</kbd></td>
+              <td>Toggle Gujarati Translation Card</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">H</kbd></td>
+              <td>Toggle Hindi Translation Card</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">S</kbd></td>
+              <td>Listen to English TTS Speech</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">M</kbd></td>
+              <td>Check English Pronunciation with Mic</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">B</kbd></td>
+              <td>Bookmark / Star Sentence</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">F</kbd></td>
+              <td>Open Multi-Lingual Search</td>
+            </tr>
+            <tr>
+              <td><kbd class="key-badge">Esc</kbd></td>
+              <td>Back to Menu / Close Open Modal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal-card glass-card confirm-card">
+      <div class="confirm-icon-wrap">
+        <span class="confirm-warning-icon">⚠️</span>
+      </div>
+      <h3 id="confirm-title" class="confirm-title">Reset Read Progress?</h3>
+      <p id="confirm-message" class="confirm-message">Are you sure you want to reset all read progress for this filter? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-confirm-cancel" class="btn secondary-btn">Cancel</button>
+        <button type="button" id="btn-confirm-ok" class="btn danger-btn">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    Made with ❤️: Mehdiali
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
